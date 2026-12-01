@@ -1,4 +1,4 @@
-# Emberfold
+# Muhamedstore
 
 A Node.js home fragrance store with an order dashboard and email notifications. Built with Express, EJS and SQLite, and set entirely in Poppins.
 

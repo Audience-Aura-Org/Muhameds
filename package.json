@@ -1,8 +1,8 @@
 {
-  "name": "emberfold-store",
+  "name": "muhamedstore",
   "version": "1.0.0",
   "private": true,
-  "description": "Emberfold: a Node.js home fragrance store with an order dashboard and email notifications.",
+  "description": "Muhamedstore: a Node.js home fragrance store with an order dashboard and email notifications.",
   "main": "src/server.js",
   "engines": {
     "node": ">=24"

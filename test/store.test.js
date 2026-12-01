@@ -76,7 +76,7 @@ async function placeOrder(client, slug = 'amber-hour', qty = 1, email) {
 }
 
 before(async () => {
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'emberfold-test-'));
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'muhamedstore-test-'));
   config = loadConfig({
     dataDir: dir,
     dbPath: path.join(dir, 'store.db'),
@@ -85,7 +85,7 @@ before(async () => {
     sessionSecret: 'test-secret',
     env: 'test',
     baseUrl: 'http://shop.test',
-    brand: 'Emberfold',
+    brand: 'Muhamedstore',
     smtp: { host: '', port: 587, user: '', pass: '' },
     adminEmail: ADMIN.email,
     adminPassword: ADMIN.password,

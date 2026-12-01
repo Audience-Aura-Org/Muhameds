@@ -50,8 +50,8 @@ function loadConfig(overrides = {}) {
     baseUrl: (env.BASE_URL || `http://localhost:${port}`).replace(/\/+$/, ''),
     trustProxy: intEnv(env.TRUST_PROXY, 0),
     sessionSecret: overrides.sessionSecret || resolveSecret(env, dataDir),
-    brand: env.BRAND_NAME || 'Emberfold',
-    supportEmail: env.SUPPORT_EMAIL || 'hello@emberfold.example',
+    brand: env.BRAND_NAME || 'Muhamedstore',
+    supportEmail: env.SUPPORT_EMAIL || 'hello@muhamedstore.example',
     businessAddress: env.BUSINESS_ADDRESS || '',
     bankInstructions:
       env.BANK_INSTRUCTIONS ||
@@ -60,10 +60,10 @@ function loadConfig(overrides = {}) {
     freeShippingOverCents: intEnv(env.FREE_SHIPPING_OVER_CENTS, 7500),
     promoCode: env.PROMO_CODE === undefined ? 'WELCOME10' : env.PROMO_CODE.trim().toUpperCase(),
     promoPercent: Math.min(intEnv(env.PROMO_PERCENT, 10), 100),
-    adminEmail: (env.ADMIN_EMAIL || 'admin@emberfold.local').toLowerCase(),
+    adminEmail: (env.ADMIN_EMAIL || 'admin@muhamedstore.local').toLowerCase(),
     adminPassword: env.ADMIN_PASSWORD || '',
-    adminNotifyEmail: env.ADMIN_NOTIFY_EMAIL || env.ADMIN_EMAIL || 'admin@emberfold.local',
-    mailFrom: env.MAIL_FROM || 'Emberfold <hello@emberfold.example>',
+    adminNotifyEmail: env.ADMIN_NOTIFY_EMAIL || env.ADMIN_EMAIL || 'admin@muhamedstore.local',
+    mailFrom: env.MAIL_FROM || 'Muhamedstore <hello@muhamedstore.example>',
     smtp: {
       host: env.SMTP_HOST || '',
       port: intEnv(env.SMTP_PORT, 587),
