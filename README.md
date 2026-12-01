@@ -4,7 +4,7 @@ A Node.js home fragrance store with an order dashboard and email notifications. 
 
 ## Run it
 
-You need Node.js 24 or newer.
+You need Node.js 22.13 or newer.
 
 ```
 npm install

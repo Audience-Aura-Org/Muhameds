@@ -5,9 +5,10 @@
   "description": "Muhamedstore: a Node.js home fragrance store with an order dashboard and email notifications.",
   "main": "src/server.js",
   "engines": {
-    "node": ">=24"
+    "node": ">=22.13"
   },
   "scripts": {
+    "build": "node -e \"console.log('No build step needed.')\"",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "images": "node scripts/gen-images.js",
