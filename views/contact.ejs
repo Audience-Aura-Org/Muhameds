@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<div class="wrap page page-form">
+  <header class="page-head"><h1>Contact us</h1><p class="muted">Ask about an order or a scent, or email <a href="mailto:<%= supportEmail %>"><%= supportEmail %></a>.</p></header>
+  <% if (error) { %><p class="flash flash-error" role="alert"><%= error %></p><% } %>
+  <form class="form-panel" method="post" action="/contact">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field"><label for="name">Name</label><input id="name" name="name" value="<%= values.name || '' %>" autocomplete="name" required maxlength="120"></div>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" value="<%= values.email || '' %>" autocomplete="email" required></div>
+    <div class="field"><label for="subject">Subject (optional)</label><input id="subject" name="subject" value="<%= values.subject || '' %>" maxlength="120"></div>
+    <div class="field"><label for="body">Message</label><textarea id="body" name="body" rows="6" required maxlength="5000"><%= values.body || '' %></textarea></div>
+    <button class="btn btn-block">Send message</button>
+  </form>
+</div>
+<%- include('partials/footer') %>

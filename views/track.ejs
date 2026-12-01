@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<div class="wrap page page-form">
+  <header class="page-head"><h1>Track your order</h1><p class="muted">Enter the order number from your confirmation email.</p></header>
+  <% if (error) { %><p class="flash flash-error" role="alert"><%= error %></p><% } %>
+  <form class="form-panel" method="post" action="/track">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field"><label for="number">Order number</label><input id="number" name="number" value="<%= number %>" placeholder="EF-XXXXXXXX" required maxlength="20"></div>
+    <div class="field"><label for="email">Email used for the order</label><input id="email" type="email" name="email" value="<%= email %>" autocomplete="email" required></div>
+    <button class="btn btn-block">Track order</button>
+  </form>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,48 @@
+<%- include('partials/header') %>
+<div class="wrap page">
+  <header class="page-head"><h1>Your cart</h1></header>
+  <% if (!lines.length) { %>
+    <div class="empty"><h2>Your cart is empty</h2><p>Find something for the room you're in.</p><a class="btn" href="/shop">Shop all scents</a></div>
+  <% } else { %>
+    <div class="two-col">
+      <div class="lines">
+        <% lines.forEach((l) => { %>
+          <div class="line">
+            <a href="/product/<%= l.slug %>"><img src="<%= l.image %>" alt="" width="88" height="88"></a>
+            <div class="line-info">
+              <a class="line-name" href="/product/<%= l.slug %>"><%= l.name %></a>
+              <p class="muted"><%= money(l.price_cents) %> each</p>
+              <form class="line-actions" method="post" action="/cart/update">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="id" value="<%= l.id %>">
+                <label class="sr-only" for="qty-<%= l.id %>">Quantity for <%= l.name %></label>
+                <input class="qty" id="qty-<%= l.id %>" type="number" name="qty" value="<%= l.qty %>" min="0" max="<%= Math.min(l.stock, 99) %>">
+                <button class="btn btn-small btn-quiet">Update</button>
+              </form>
+              <form method="post" action="/cart/update">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="id" value="<%= l.id %>"><input type="hidden" name="qty" value="0">
+                <button class="link-btn" aria-label="Remove <%= l.name %>">Remove</button>
+              </form>
+            </div>
+            <p class="line-total"><%= money(l.price_cents * l.qty) %></p>
+          </div>
+        <% }) %>
+      </div>
+      <aside class="summary">
+        <h2>Summary</h2>
+        <%- include('partials/totals', { t: totals, promo }) %>
+        <% if (promoCode) { %>
+          <form class="promo-form" method="post" action="/cart/promo">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <label for="code">Discount code</label>
+            <div class="inline-field">
+              <input id="code" name="code" value="<%= promo %>" maxlength="40">
+              <button class="btn btn-small btn-quiet"><%= promo ? 'Update' : 'Apply' %></button>
+            </div>
+          </form>
+        <% } %>
+        <a class="btn btn-block" href="/checkout">Go to checkout</a>
+      </aside>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

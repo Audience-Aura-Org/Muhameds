@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-hidden="true">
+<rect width="800" height="800" fill="#ECE8F6"/>
+<circle cx="400" cy="400" r="290" fill="#fff" opacity=".5"/>
+<ellipse cx="400" cy="622" rx="210" ry="20" fill="#1F1A24" opacity=".1"/>
+
+    <rect x="370" y="210" width="60" height="60" rx="10" fill="#2A2230"/><rect x="430" y="224" width="46" height="20" rx="6" fill="#2A2230"/>
+    <g fill="#7A6AA8" opacity=".5"><circle cx="512" cy="220" r="8"/><circle cx="548" cy="196" r="6"/><circle cx="552" cy="240" r="6"/><circle cx="590" cy="216" r="4"/></g>
+    <rect x="378" y="266" width="44" height="40" fill="#2A2230"/>
+    <rect x="318" y="300" width="164" height="310" rx="30" fill="#7A6AA8"/><rect x="334" y="316" width="24" height="278" rx="12" fill="#fff" opacity=".22"/>
+    <rect x="338" y="410" width="124" height="96" rx="10" fill="#FFFDF9"/>
+  <rect x="362.8" y="438.8" width="74.39999999999999" height="10" rx="5" fill="#7A6AA8"/>
+  <rect x="375.2" y="465.68" width="49.6" height="7" rx="3.5" fill="#7A6AA8" opacity=".45"/>
+</svg>

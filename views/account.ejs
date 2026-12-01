@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<div class="wrap page page-narrow">
+  <header class="page-head split">
+    <div><h1>Hi, <%= user.name %></h1><p class="muted"><%= user.email %></p></div>
+    <form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-small btn-quiet">Log out</button></form>
+  </header>
+  <h2>Your orders</h2>
+  <% if (!orders.length) { %>
+    <div class="empty"><p>You haven't placed an order with this account yet.</p><a class="btn" href="/shop">Shop all scents</a></div>
+  <% } else { %>
+    <div class="table-scroll">
+      <table class="table">
+        <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          <% orders.forEach((o) => { %>
+            <tr><td><a href="/order/<%= o.number %>"><%= o.number %></a></td><td><%= formatDate(o.created_at) %></td><td><span class="status status-<%= o.status %>"><%= o.status %></span></td><td><%= money(o.total_cents) %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

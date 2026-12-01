@@ -1,99 +1,74 @@
-# Muha Meds Store — Next.js storefront
+# Muhamedstore
 
-A standalone Next.js 15 (App Router, TypeScript, Tailwind v4) rebuild of muhamedstore.com.
-No WordPress: catalog and page content live in `data/*.json`, orders are handled by
-the app's own API, and customers pay manually (Zelle | Venmo, Cashapp or crypto, Chime).
+A Node.js home fragrance store with an order dashboard and email notifications. Built with Express, EJS and SQLite, and set entirely in Poppins.
 
 ## Run it
 
-```bash
+You need Node.js 24 or newer.
+
+```
 npm install
-cp .env.example .env.local   # fill in SMTP so order emails are actually sent
-npm run dev                  # http://localhost:3000
-npm run build && npm start   # production
+npm start
 ```
 
-Requires Node 20+. The production server must have a **persistent, writable** `DATA_DIR`
-(default `./var`) — that is where orders, contact messages and pending reviews are saved.
-Works on a VPS, Docker, or a Hostinger Node.js app. On serverless hosts (Vercel/Netlify)
-the disk is wiped between requests: replace `lib/store.ts` with a database first.
+- Store: http://localhost:3000
+- Order dashboard: http://localhost:3000/admin
 
-## How orders work
+The first start creates the admin account and prints its email and password in the terminal. **The password is only shown once.** To choose your own, copy `.env.example` to `.env` and set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before the first start.
 
-1. Cart and wishlist live in the browser (`localStorage`).
-2. `/api/quote` re-prices every cart line from the catalog (client prices are never
-   trusted), applies coupons and shipping. The cart and checkout show these server totals.
-3. `/api/orders` validates the checkout form, re-prices again, saves the order to
-   `DATA_DIR/orders.json`, and emails the customer and `STORE_EMAIL`.
-4. The customer lands on `/order-received/<number>?key=<secret>` with payment instructions.
-5. `/order-tracking` looks an order up by order number + billing email.
+Forgot the password, or want a clean demo? Stop the server, delete the `data` folder and start again. This erases all orders, accounts and product changes.
 
-To change an order's status, edit `status` in `var/orders.json`
-(`pending-payment` → `processing` → `shipped` → `completed`, or `cancelled`).
+## Demo in two minutes
 
-Pricing rules (`data/site.json`):
-- `shipping.flatRate` = $10.00, free when the order (after discount) reaches `shipping.freeOver` = $500.
-- `coupons`: `WDPILLS23` = 10% off, first order per email only.
-- `paymentMethods[].instructions` (optional) — e.g. your Zelle/CashApp handle. `{order}` is replaced
-  with the order number. Without it customers are told the details will be emailed.
+1. Add a product to the cart, apply the code `WELCOME10` and place an order.
+2. Log in at `/admin` and open the new order.
+3. Change its status to **Shipped**, add a tracking number and save.
+4. See the emails listed on the order page, and open the `.eml` files in `data/outbox`.
+5. Check the customer's view at `/track` with the order number and email.
 
-## Email (Titan Mail)
+## See orders
 
-Order confirmations, new-order alerts and contact-form messages are sent through Titan's SMTP server.
+`/admin` lists every order with totals, search, status filters and CSV export. Open an order to see the items, customer, shipping address and email history, and to update its status, payment and tracking number.
 
-1. In Titan, create the mailbox the store sends from (e.g. `info@muhamedstore.com`).
-2. Put its credentials in `.env.local` (and in your hosting provider's environment variables):
+## Email
 
-   ```
-   SMTP_HOST=smtp.titan.email
-   SMTP_PORT=465
-   SMTP_SECURE=true
-   SMTP_USER=info@muhamedstore.com
-   SMTP_PASS=<mailbox password>
-   STORE_EMAIL=info@muhamedstore.com   # inbox that receives order + contact notifications
-   MAIL_FROM="Muha Meds Store"         # display name only
-   ```
+| Email | Sent to | When |
+| --- | --- | --- |
+| Order confirmation | Customer | Order placed |
+| New order alert | Admin | Order placed |
+| Status update | Customer | Status changes to processing, shipped, delivered or cancelled |
+| Welcome | Customer | Account created |
+| Password reset | Customer | Reset requested |
+| Contact message | Admin | Contact form sent |
 
-   Titan only accepts mail sent *from* the mailbox you log in with, so the From address is
-   always `SMTP_USER`. If your host blocks port 465, use `SMTP_PORT=587` and `SMTP_SECURE=false`
-   (STARTTLS; TLS is still required).
-3. Check it: `npm run mail:test` (or `npm run mail:test -- you@example.com`) logs in and sends a test email.
-4. Add these DNS records at your domain registrar so mail isn't flagged as spam:
-   - **MX**: as shown in Titan's admin panel (usually `mx1.titan.email` priority 10, `mx2.titan.email` priority 20)
-   - **SPF** (TXT on `@`): `v=spf1 include:spf.titan.email ~all` — if you already have an SPF record, add `include:spf.titan.email` to it rather than creating a second one
-   - **DKIM** (TXT): copy the record from Titan admin → Domain → DKIM
-   - **DMARC** (TXT on `_dmarc`): start with `v=DMARC1; p=none; rua=mailto:info@muhamedstore.com`
+Without SMTP settings, emails are saved to `data/outbox` as `.eml` files. To send real email, set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` and `ADMIN_NOTIFY_EMAIL` in `.env`, then run `npm run email:test` and restart the store. `.env.example` shows the Gmail settings. A failed email never blocks an order, and failures appear on the order page.
 
-Without `SMTP_USER`/`SMTP_PASS`, emails are written to the server log instead of being sent.
-Email failures never block an order: the order is saved first, and sends time out after ~20 seconds.
+## Change the store
 
-## Editing content
+- **Products:** use `/admin/products` to add, edit or hide products and upload photos.
+- **Brand and contact details:** set `BRAND_NAME`, `SUPPORT_EMAIL` and `BUSINESS_ADDRESS` in `.env`.
+- **Shipping and discount:** set `SHIPPING_CENTS`, `FREE_SHIPPING_OVER_CENTS`, `PROMO_CODE` and `PROMO_PERCENT` in `.env`.
+- **Policies:** edit `src/content.js`.
+- **Colors:** edit the variables at the top of `public/css/styles.css`.
 
-- Products, categories, pages: `data/products.json`, `categories.json`, `pages.json`.
-- Menus, footer, home page copy, coupons, shipping, payment methods: `data/site.json`.
-- Images: `public/media/…`.
-- Real customer testimonials: add to `site.json → testimonials` (`{ name, location, text }`); the
-  home-page section appears automatically.
-- New reviews submitted on the site go to `var/reviews-pending.json` for moderation; to publish
-  one, add it to the product's `reviews` array.
+## SEO
 
-`scripts/extract.mjs` regenerates the data from the HTTrack copy of the old site
-(`node scripts/extract.mjs "<path to mirror>/muhamedstore.com"`). Running it overwrites
-manual edits in `data/`, so only use it for the initial import.
+Page titles, descriptions, canonical links, social previews, structured data, `/sitemap.xml` and `/robots.txt` are generated automatically. They use `BASE_URL`, so it must be your live address.
 
-## SEO / migration
+After going live, submit `https://your-domain/sitemap.xml` in Google Search Console.
 
-Old WordPress URLs redirect permanently (see `next.config.ts`): trailing slashes,
-`/refund_returns/`, `/my-account/`, `/shop/page/N/`, `/wp-content/uploads/…` → `/media/…`, feeds.
-`/sitemap.xml` and `/robots.txt` are generated. Set `NEXT_PUBLIC_SITE_URL` in production.
+If you change the brand name, also replace `public/img/og.png`, because the name is part of that image. Photos you upload are used for that product's share previews automatically.
 
-## Security
+## Before a real launch
 
-- Server-side validation (zod) on every API; prices recomputed server-side.
-- Honeypot field + per-IP rate limits on orders, contact and reviews (validation failures
-  don't consume the strict quota, so typos never lock customers out).
-- Reviews containing links are rejected (the old site's spam reviews were all link drops);
-  all reviews are moderated.
-- Order confirmation pages require a 128-bit secret key; order lookup requires the billing email.
-- Security headers (HSTS, nosniff, frame options, referrer and permissions policy).
-- No WordPress, no PHP, no plugins — removes the attack surface the old site was compromised through.
+- **Payments:** checkout offers bank transfer and cash on delivery, and you mark orders as paid by hand. There is no card payment.
+- **Sales tax:** tax is not calculated.
+- **Content:** the products, prices, brand name and policies are starter text. Replace them, and have the policies reviewed.
+- **Production settings:** set `NODE_ENV=production`, `SESSION_SECRET` and `BASE_URL`, serve the site over HTTPS, and set `TRUST_PROXY=1` behind a proxy.
+- **Backups:** back up the `data` folder. It holds the database and uploaded images.
+
+## Tests
+
+```
+npm test
+```
