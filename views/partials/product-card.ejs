@@ -1,0 +1,36 @@
+<%
+  const onSale = p.compare_cents && p.compare_cents > p.price_cents;
+  const percent = onSale ? Math.round((1 - p.price_cents / p.compare_cents) * 100) : 0;
+  const inWishlist = wishlistIds.includes(p.id);
+  const inCompare = compareIds.includes(p.id);
+%>
+<article class="card">
+  <div class="card-media">
+    <a href="/product/<%= p.slug %>" tabindex="-1" aria-hidden="true"><img src="<%= p.image %>" alt="<%= p.name %>" loading="lazy" width="400" height="400"></a>
+    <% if (onSale) { %><span class="badge">-<%= percent %>%</span><% } %>
+    <div class="card-tools">
+      <form method="post" action="/wishlist">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="id" value="<%= p.id %>"><input type="hidden" name="back" value="<%= currentPath %>">
+        <button class="tool<%= inWishlist ? ' is-on' : '' %>" aria-pressed="<%= inWishlist %>" aria-label="<%= inWishlist ? 'Remove' : 'Add' %> <%= p.name %> <%= inWishlist ? 'from' : 'to' %> wishlist" title="Wishlist"><svg class="icon"><use href="#i-heart"/></svg></button>
+      </form>
+      <form method="post" action="/compare">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="id" value="<%= p.id %>"><input type="hidden" name="back" value="<%= currentPath %>">
+        <button class="tool<%= inCompare ? ' is-on' : '' %>" aria-pressed="<%= inCompare %>" aria-label="<%= inCompare ? 'Remove' : 'Add' %> <%= p.name %> <%= inCompare ? 'from' : 'to' %> compare" title="Compare"><svg class="icon"><use href="#i-compare"/></svg></button>
+      </form>
+    </div>
+  </div>
+  <div class="card-body">
+    <p class="eyebrow"><%= p.category_name %></p>
+    <h3><a href="/product/<%= p.slug %>"><%= p.name %></a></h3>
+    <p class="card-notes"><%= p.notes %></p>
+    <div class="card-foot">
+      <p class="price"><%= money(p.price_cents) %><% if (onSale) { %> <s><%= money(p.compare_cents) %></s><% } %></p>
+      <% if (p.stock > 0) { %>
+        <form method="post" action="/cart/add">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="id" value="<%= p.id %>"><input type="hidden" name="back" value="<%= currentPath %>">
+          <button class="btn btn-small" aria-label="Add <%= p.name %> to cart">Add</button>
+        </form>
+      <% } else { %><span class="muted">Sold out</span><% } %>
+    </div>
+  </div>
+</article>

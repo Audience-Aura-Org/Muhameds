@@ -1,0 +1,80 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow-light">Candles, diffusers and room mists</p>
+      <h1>Change how a room feels.</h1>
+      <p class="lead">Scents for slow mornings, focused afternoons and long evenings, poured in small batches.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/shop">Shop all scents</a>
+        <a class="btn btn-ghost" href="/shop?category=gift-sets">Browse gift sets</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img class="art-a" src="/img/products/amber-hour.svg" alt="" width="360" height="360">
+      <img class="art-b" src="/img/products/quiet-linen.svg" alt="" width="260" height="260">
+      <img class="art-c" src="/img/products/sleep-tight.svg" alt="" width="220" height="220">
+    </div>
+  </div>
+</section>
+
+<section class="features wrap" aria-label="Why shop with us">
+  <div><svg class="icon icon-lg"><use href="#i-truck"/></svg><div><h2>Free shipping</h2><p>On orders over <%= money(freeShippingOver) %></p></div></div>
+  <div><svg class="icon icon-lg"><use href="#i-leaf"/></svg><div><h2>Small batches</h2><p>Poured in short, careful runs</p></div></div>
+  <div><svg class="icon icon-lg"><use href="#i-return"/></svg><div><h2>Easy returns</h2><p>30 days on unused items</p></div></div>
+  <div><svg class="icon icon-lg"><use href="#i-chat"/></svg><div><h2>Real help</h2><p><a href="/contact?subject=Help%20choosing%20a%20scent">Ask us about a scent</a></p></div></div>
+</section>
+
+<section class="section wrap" aria-labelledby="cat-heading">
+  <div class="section-head"><h2 id="cat-heading">Shop by category</h2></div>
+  <div class="cat-grid">
+    <% categories.forEach((c) => { %>
+      <a class="cat-card" href="/shop?category=<%= c.slug %>"><h3><%= c.name %></h3><p><%= c.blurb %></p><span aria-hidden="true">&rarr;</span></a>
+    <% }) %>
+  </div>
+</section>
+
+<% if (sections.sale.length) { %>
+<section class="section wrap" aria-labelledby="sale-heading">
+  <div class="section-head"><h2 id="sale-heading">On sale now</h2><a href="/shop?sort=price-asc">View all</a></div>
+  <div class="grid"><% sections.sale.forEach((p) => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+</section>
+<% } %>
+
+<section class="section wrap" data-tabs aria-label="Browse products">
+  <div class="tablist" role="tablist" aria-label="Product groups" hidden>
+    <button role="tab" type="button" id="tab-new" aria-controls="panel-new">New</button>
+    <button role="tab" type="button" id="tab-featured" aria-controls="panel-featured">Featured</button>
+    <button role="tab" type="button" id="tab-best" aria-controls="panel-best">Best sellers</button>
+    <button role="tab" type="button" id="tab-offers" aria-controls="panel-offers">Special offers</button>
+  </div>
+  <div class="grid" role="tabpanel" id="panel-new" aria-labelledby="tab-new"><% sections.newest.forEach((p) => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+  <div class="grid" role="tabpanel" id="panel-featured" aria-labelledby="tab-featured"><% sections.featured.forEach((p) => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+  <div class="grid" role="tabpanel" id="panel-best" aria-labelledby="tab-best"><% sections.best.forEach((p) => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+  <div class="grid" role="tabpanel" id="panel-offers" aria-labelledby="tab-offers"><% sections.onSale.forEach((p) => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+</section>
+
+<section class="values">
+  <div class="wrap values-grid">
+    <div>
+      <p class="eyebrow eyebrow-light">What we care about</p>
+      <h2>Made for the room you're actually in.</h2>
+    </div>
+    <ul>
+      <li><strong>Balanced scent</strong><span>Strong enough to fill a room, soft enough to live with.</span></li>
+      <li><strong>Natural soy wax</strong><span>Cotton wicks and a clean, even burn.</span></li>
+      <li><strong>Vessels worth keeping</strong><span>Clean out an empty jar and use it again.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section wrap help-block">
+  <div>
+    <h2>Need help choosing?</h2>
+    <p>Tell us about the room and the mood you want, and we'll suggest a scent.</p>
+  </div>
+  <a class="btn" href="/contact?subject=Help%20choosing%20a%20scent">Ask for a suggestion</a>
+</section>
+
+<%- include('partials/footer') %>

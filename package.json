@@ -1,0 +1,28 @@
+{
+  "name": "emberfold-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Emberfold: a Node.js home fragrance store with an order dashboard and email notifications.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "images": "node scripts/gen-images.js",
+    "test": "node --test --test-concurrency=1 test/store.test.js",
+    "email:test": "node scripts/test-email.js"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.0",
+    "compression": "^1.8.2",
+    "cookie-session": "^2.1.1",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.3",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.3.1"
+  }
+}

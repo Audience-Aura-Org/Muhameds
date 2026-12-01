@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+<div class="wrap page">
+  <header class="page-head">
+    <h1><%= q ? `Results for "${q}"` : (active ? active.name : 'All products') %></h1>
+    <p class="muted"><%= active && !q ? active.blurb : `${total} ${total === 1 ? 'product' : 'products'}` %></p>
+  </header>
+
+  <div class="filter-bar">
+    <nav class="pills" aria-label="Categories">
+      <a class="pill<%= !category ? ' is-active' : '' %>" href="/shop">All</a>
+      <% categories.forEach((c) => { %><a class="pill<%= category === c.slug ? ' is-active' : '' %>" href="/shop?category=<%= c.slug %>"><%= c.name %></a><% }) %>
+    </nav>
+    <form class="sort" action="/shop">
+      <% if (q) { %><input type="hidden" name="q" value="<%= q %>"><% } %>
+      <% if (category) { %><input type="hidden" name="category" value="<%= category %>"><% } %>
+      <label for="sort">Sort by</label>
+      <select id="sort" name="sort" data-autosubmit>
+        <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+        <option value="price-asc" <%= sort === 'price-asc' ? 'selected' : '' %>>Price: low to high</option>
+        <option value="price-desc" <%= sort === 'price-desc' ? 'selected' : '' %>>Price: high to low</option>
+        <option value="name" <%= sort === 'name' ? 'selected' : '' %>>Name</option>
+      </select>
+      <noscript><button class="btn btn-small">Apply</button></noscript>
+    </form>
+  </div>
+
+  <% if (products.length) { %>
+    <div class="grid"><% products.forEach((p) => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+  <% } else { %>
+    <div class="empty"><h2>No products found</h2><p>Try a different search, or <a href="/shop">browse everything</a>.</p></div>
+  <% } %>
+
+  <% if (pages > 1) { %>
+    <nav class="pagination" aria-label="Pages">
+      <% for (let n = 1; n <= pages; n++) { %>
+        <a href="<%= pageUrl(n) %>" class="<%= n === page ? 'is-active' : '' %>" <%- n === page ? 'aria-current="page"' : '' %>><%= n %></a>
+      <% } %>
+    </nav>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

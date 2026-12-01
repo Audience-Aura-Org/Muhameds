@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+<%
+  const steps = ['pending', 'processing', 'shipped', 'delivered'];
+  const labels = { pending: 'Received', processing: 'Preparing', shipped: 'Shipped', delivered: 'Delivered' };
+  const reached = steps.indexOf(order.status);
+%>
+<div class="wrap page page-narrow">
+  <header class="page-head">
+    <% if (justPlaced) { %><p class="eyebrow">Thank you</p><h1>We have your order</h1><p class="muted">A confirmation is on its way to <%= order.email %>.</p>
+    <% } else { %><h1>Order status</h1><% } %>
+    <p>Order number <strong><%= order.number %></strong> · <%= formatDate(order.created_at) %></p>
+  </header>
+
+  <% if (order.status === 'cancelled') { %>
+    <p class="flash flash-error">This order has been cancelled.</p>
+  <% } else { %>
+    <ol class="progress" aria-label="Order progress">
+      <% steps.forEach((s, i) => { %><li class="<%= i <= reached ? 'is-done' : '' %>" <%- i === reached ? 'aria-current="step"' : '' %>><%= labels[s] %></li><% }) %>
+    </ol>
+  <% } %>
+  <% if (order.tracking_number) { %><p>Tracking number: <strong><%= order.tracking_number %></strong></p><% } %>
+
+  <section class="form-panel">
+    <h2>Items</h2>
+    <ul class="mini-lines">
+      <% order.items.forEach((i) => { %><li><span><%= i.qty %> × <%= i.name %></span><span><%= money(i.price_cents * i.qty) %></span></li><% }) %>
+    </ul>
+    <%- include('partials/totals', { t: { subtotal: order.subtotal_cents, discount: order.discount_cents, shipping: order.shipping_cents, total: order.total_cents }, promo: order.promo_code }) %>
+  </section>
+  <a class="btn" href="/shop">Keep shopping</a>
+</div>
+<%- include('partials/footer') %>

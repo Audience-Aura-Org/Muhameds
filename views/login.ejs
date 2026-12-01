@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<div class="wrap page page-form">
+  <header class="page-head"><h1>Log in</h1></header>
+  <% if (error) { %><p class="flash flash-error" role="alert"><%= error %></p><% } %>
+  <form class="form-panel" method="post" action="/login">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="next" value="<%= next %>">
+    <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" value="<%= email %>" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required></div>
+    <button class="btn btn-block">Log in</button>
+    <p class="form-links"><a href="/forgot">Forgot your password?</a> <a href="/register">Create an account</a></p>
+  </form>
+</div>
+<%- include('partials/footer') %>

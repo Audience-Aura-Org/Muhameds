@@ -1,0 +1,6 @@
+<dl class="totals">
+  <div><dt>Subtotal</dt><dd><%= money(t.subtotal) %></dd></div>
+  <% if (t.discount) { %><div class="totals-discount"><dt>Discount<%= promo ? ` (${promo})` : '' %></dt><dd>-<%= money(t.discount) %></dd></div><% } %>
+  <div><dt>Shipping</dt><dd><%= t.shipping ? money(t.shipping) : 'Free' %></dd></div>
+  <div class="totals-grand"><dt>Total</dt><dd><%= money(t.total) %></dd></div>
+</dl>

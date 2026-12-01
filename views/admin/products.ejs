@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<div class="wrap page">
+  <header class="page-head split"><h1>Products</h1><a class="btn btn-small" href="/admin/products/new">Add product</a></header>
+  <%- include('../partials/admin-nav') %>
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col">Shop status</th></tr></thead>
+      <tbody>
+        <% products.forEach((p) => { %>
+          <tr>
+            <td><a class="table-product" href="/admin/products/<%= p.id %>"><img src="<%= p.image %>" alt="" width="44" height="44"><strong><%= p.name %></strong></a></td>
+            <td><%= p.category_name %></td>
+            <td><%= money(p.price_cents) %></td>
+            <td class="<%= p.stock <= 5 ? 'error-text' : '' %>"><%= p.stock %></td>
+            <td><%= p.active ? 'Visible' : 'Hidden' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>
