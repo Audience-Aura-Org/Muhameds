@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AgeGate, { ageGateBootScript } from '@/components/AgeGate';
 import MobileTabBar from '@/components/MobileTabBar';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-poppins', display: 'swap' });
 const quicksand = Quicksand({ subsets: ['latin'], variable: '--font-quicksand', display: 'swap' });
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">{children}</main>
         <Footer />
         <MobileTabBar />
+        <WhatsAppButton />
         <AgeGate />
       </body>
     </html>
