@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import AgeGate, { ageGateBootScript } from '@/components/AgeGate';
 import MobileTabBar from '@/components/MobileTabBar';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import TawkChat from '@/components/TawkChat';
 
 const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-poppins', display: 'swap' });
 const quicksand = Quicksand({ subsets: ['latin'], variable: '--font-quicksand', display: 'swap' });
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileTabBar />
         <WhatsAppButton />
+        <TawkChat />
         <AgeGate />
       </body>
     </html>
